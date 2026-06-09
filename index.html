@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Link Checker — Free Chrome Extension for Broken Links</title>
+  <meta name="description" content="Free Chrome extension to scan any webpage for broken links. Instant status codes, CSV export, batch processing. Find dead links fast.">
+  <meta property="og:title" content="Link Checker — Free Chrome Extension for Broken Links">
+  <meta property="og:description" content="Scan any webpage for broken links instantly. Get HTTP status codes, export CSV, and fix dead links fast with this free Chrome extension.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="icons/icon128.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Link Checker — Free Chrome Extension">
+  <meta name="twitter:description" content="Find broken links on any page. Free Chrome extension with CSV export and batch scanning.">
+  <link rel="canonical" href="https://link-checker-site.pages.dev/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Link Checker",
+    "applicationCategory": "BrowserExtension",
+    "operatingSystem": "Chrome",
+    "description": "Free Chrome extension to scan webpages for broken links with HTTP status codes, CSV export, and batch processing.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+    header { text-align: center; padding: 60px 20px 40px; border-bottom: 1px solid #21262d; }
+    header h1 { font-size: 42px; margin-bottom: 12px; }
+    header p { font-size: 18px; color: #8b949e; max-width: 500px; margin: 0 auto 24px; }
+    .btn-install { display: inline-block; background: #238636; color: #fff; padding: 14px 36px; border-radius: 8px; font-size: 16px; font-weight: 600; border: none; cursor: pointer; transition: background 0.2s; }
+    .btn-install:hover { background: #2ea043; text-decoration: none; }
+    section { padding: 48px 0; border-bottom: 1px solid #21262d; }
+    section h2 { font-size: 28px; margin-bottom: 20px; text-align: center; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .feature { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 24px; }
+    .feature h3 { font-size: 16px; margin-bottom: 8px; color: #58a6ff; }
+    .feature p { font-size: 14px; color: #8b949e; }
+    .screenshots { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .screenshot { width: 300px; height: 200px; background: #161b22; border: 1px solid #30363d; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #484f58; font-size: 14px; }
+    .faq-item { margin-bottom: 16px; }
+    .faq-item h3 { font-size: 16px; color: #e6edf3; margin-bottom: 4px; }
+    .faq-item p { font-size: 14px; color: #8b949e; }
+    .email-widget { text-align: center; margin-top: 16px; }
+    .email-widget input { background: #161b22; border: 1px solid #30363d; color: #e6edf3; padding: 10px 14px; border-radius: 6px; font-size: 14px; width: 260px; }
+    .email-widget button { background: #238636; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; margin-left: 8px; }
+    .cross-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .cross-links a { background: #161b22; border: 1px solid #30363d; padding: 12px 20px; border-radius: 8px; font-size: 14px; transition: border-color 0.2s; }
+    .cross-links a:hover { border-color: #58a6ff; text-decoration: none; }
+    footer { text-align: center; padding: 32px 20px; color: #484f58; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔗 Link Checker</h1>
+      <p>Find broken links on any webpage — instantly. Free Chrome extension with status codes, CSV export, and batch scanning.</p>
+      <a href="https://install-guide-bs7.pages.dev" class="btn-install">Install for Chrome</a>
+    </header>
+
+    <section>
+      <h2>Features</h2>
+      <div class="features">
+        <div class="feature"><h3>🔍 Scan Any Page</h3><p>One-click scan finds every link on the current page and checks its HTTP status.</p></div>
+        <div class="feature"><h3>📥 Export CSV</h3><p>Download results as CSV for reporting, ticketing, or sharing with your team.</p></div>
+        <div class="feature"><h3>🚦 Status Codes</h3><p>See 200 OK, 301/302 redirects, 404 broken, and timeouts — all color-coded.</p></div>
+        <div class="feature"><h3>⚡ Batch Processing</h3><p>Concurrent HEAD requests (5 at a time) for fast scanning without overloading servers.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Screenshots</h2>
+      <div class="screenshots">
+        <div class="screenshot">Popup — Scan Results</div>
+        <div class="screenshot">Status Overview — Stats</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>FAQ</h2>
+      <div class="faq-item">
+        <h3>How does Link Checker work?</h3>
+        <p>It scans the current page for all anchor links, sends a HEAD request to each URL, and reports the HTTP status code. Cross-origin links that block CORS are marked as "Skipped".</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does it modify any pages or send data anywhere?</h3>
+        <p>No. Link Checker runs entirely in your browser. It only makes standard HTTP HEAD/GET requests to check link status. No data is sent to any server.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What counts as a "broken" link?</h3>
+        <p>Any URL returning a 4xx or 5xx HTTP status code, or timing out, is flagged as broken. 3xx codes are shown as redirects.</p>
+      </div>
+
+      <div class="email-widget">
+        <p style="margin-bottom:10px;color:#8b949e;font-size:14px;">Get notified about updates:</p>
+        <input type="email" placeholder="you@example.com">
+        <button onclick="this.textContent='✅ Subscribed!'">Subscribe</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Other Tools</h2>
+      <div class="cross-links">
+        <a href="https://install-guide-bs7.pages.dev">Cookie Editor</a>
+        <a href="https://install-guide-bs7.pages.dev">Speed Analyzer</a>
+        <a href="https://install-guide-bs7.pages.dev">More Extensions</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Link Checker &mdash; Free &amp; open Chrome extension.</p>
+    </footer>
+  </div>
+</body>
+</html>
